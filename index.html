@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Prioritization - Interactive Documentary</title>
+    <meta name="description" content="Un viaggio interattivo e cinematico sul valore del tempo, le neuroscienze del decision-making e il framework delle priorità.">
+    
+    <!-- Google Fonts: Outfit per titoli premium, Inter per testi di lettura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Cinematic Loading Experience -->
+    <div id="loader" class="loader">
+        <div class="loader-bg-glow"></div>
+        <div class="loader-content">
+            <div class="loader-line-container">
+                <div class="loader-line"></div>
+            </div>
+            <h1 class="loader-title">Task Prioritization</h1>
+            <button class="loader-enter-btn" id="btn-loader-enter">Clicca per iniziare</button>
+        </div>
+    </div>
+
+    <!-- Global Navigation: Left Sidebar Tracker (Subtle & Minimal) -->
+    <nav class="sidebar-nav" aria-label="Navigazione Capitoli">
+        <div class="nav-progress-track">
+            <div class="nav-progress-bar"></div>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-target="hero">
+                <span class="nav-dot"></span>
+                <span class="nav-label">Introduzione</span>
+            </li>
+            <li class="nav-item" data-target="illusion">
+                <span class="nav-dot"></span>
+                <span class="nav-label">01. Prioritizzazione nel Time Management</span>
+            </li>
+            <li class="nav-item" data-target="leaders">
+                <span class="nav-dot"></span>
+                <span class="nav-label">02. Pensare nel Lungo Termine</span>
+            </li>
+            <li class="nav-item" data-target="eisenhower">
+                <span class="nav-dot"></span>
+                <span class="nav-label">03. Oltre la Matrice di Eisenhower</span>
+            </li>
+            <li class="nav-item" data-target="framework">
+                <span class="nav-dot"></span>
+                <span class="nav-label">04. Il Nuovo Framework</span>
+            </li>
+            <li class="nav-item" data-target="emotional">
+                <span class="nav-dot"></span>
+                <span class="nav-label">05. La prioritizzazione è emotiva</span>
+            </li>
+            <li class="nav-item" data-target="elliot">
+                <span class="nav-dot"></span>
+                <span class="nav-label">06. La Storia di Elliot</span>
+            </li>
+            <li class="nav-item" data-target="final-message">
+                <span class="nav-dot"></span>
+                <span class="nav-label">Epilogo</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Scroll Container -->
+    <main id="main-content">
+        
+        <!-- Capitolo 1 — The Question (Curiosity) -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-bg-gradients">
+                <div class="hero-glow glow-1"></div>
+            </div>
+            <!-- Sostituito da canvas particelle globale -->
+            
+            <div class="container hero-container">
+                <div class="hero-content text-center">
+                    <div class="hero-line"></div>
+                    <h1 class="hero-title" id="hero-head">Tutti abbiamo a disposizione la stessa quantità di <span class="accent-text-cyan">tempo</span>.</h1>
+                    <p class="hero-subtitle" id="hero-sub">La differenza la fanno le <span class="accent-gradient">priorità</span> che scegliamo e il <span class="accent-text-purple">valore</span> che diamo alle cose.</p>
+                    <div class="scroll-indicator">
+                        <span class="scroll-text">Scorri per esplorare</span>
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capitolo 2 — Prioritization in Time Management (Reflection) -->
+        <section id="illusion" class="section pin-section">
+            <div class="container grid-container">
+                <div class="text-col">
+                    <span class="section-tag">Capitolo 01</span>
+                    <h2 class="section-heading">Prioritizzazione nel <span class="accent-text-purple">Time Management</span></h2>
+                    <p class="section-desc">La prioritizzazione è l’arte fondamentale del Time Management e può determinare il successo nella realizzazione degli obiettivi.</p>
+                    <p class="section-subdesc">Anche con un calendario ben bilanciato, la scelta errata delle priorità porta a risultati mediocri. È essenziale adottare tecniche di prioritizzazione impiegate dai leader aziendali, che consentono di focalizzarsi sulle attività più significative e impattanti, liberandoti delle task non importanti per riversare tempo ed effort su ciò che conta davvero.</p>
+                </div>
+                <div class="visual-col">
+                    <!-- Calendario interattivo scroll-driven -->
+                    <div class="glass-panel calendar-panel" id="calendar-container">
+                        <div class="calendar-header">
+                            <span class="panel-title">Calendario Giornaliero</span>
+                            <span class="calendar-date" id="calendar-date-label">Lunedì, 09:00 - 18:00</span>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-row secondary-task" data-time="09:00">
+                                <span class="time-slot">09:00</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Allineamento Status Giornaliero</span>
+                                    <span class="event-type">Routine</span>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-row priority-task" data-time="10:00">
+                                <span class="time-slot">10:00</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Definire Strategia Prodotto</span>
+                                    <span class="event-type">Priorità Strategica</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row secondary-task" data-time="11:30">
+                                <span class="time-slot">11:30</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Risposta Email e Notifiche Slack</span>
+                                    <span class="event-type">Comunicazione</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row secondary-task" data-time="12:30">
+                                <span class="time-slot">12:30</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Riunione Operativa Ops</span>
+                                    <span class="event-type">Allineamento</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row priority-task" data-time="14:00">
+                                <span class="time-slot">14:00</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Analisi Roadmap a 5 Anni</span>
+                                    <span class="event-type">Priorità Strategica</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row secondary-task" data-time="15:30">
+                                <span class="time-slot">15:30</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Approvazione Nota Spese</span>
+                                    <span class="event-type">Amministrazione</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row secondary-task" data-time="16:30">
+                                <span class="time-slot">16:30</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Aggiornamento Trello & Report Status</span>
+                                    <span class="event-type">Routine</span>
+                                </div>
+                            </div>
+
+                            <div class="calendar-row secondary-task" data-time="17:30">
+                                <span class="time-slot">17:30</span>
+                                <div class="calendar-event-box">
+                                    <span class="event-title">Telefonate di Allineamento e Follow-up</span>
+                                    <span class="event-type">Comunicazione</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Overlay dei messaggi chiave centrati -->
+                        <div class="calendar-overlay-statement" id="calendar-statement-overlay">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capitolo 3 — Thinking Like Great Leaders (Perspective) -->
+        <section id="leaders" class="section leaders-pinned-section">
+            <div class="leaders-viewport-container">
+                
+                <!-- 1. Intro Step -->
+                <div class="leaders-intro-step">
+                    <span class="section-tag">Capitolo 02</span>
+                    <h2 class="section-heading text-center">Pensare nel <span class="accent-text-indigo">Lungo Termine</span></h2>
+                    <p class="section-desc text-center">
+                        La maggior parte delle aziende concentra le proprie decisioni su obiettivi a breve termine.
+                    </p>
+                    <p class="section-subdesc text-center">
+                        Adottare una mentalità orientata al lungo termine significa andare oltre le urgenze quotidiane e costruire oggi i risultati di domani.
+                    </p>
+                </div>
+
+                <!-- 2. Timeline Step (Timeline minimalista) -->
+                <div class="leaders-timeline-container">
+                    <div class="leaders-timeline-track">
+                        <div class="leaders-timeline-progress" id="leaders-progress"></div>
+                        <div class="leaders-timeline-handle" id="leaders-handle"></div>
+                        
+                        <div class="leaders-milestone milestone-present active" style="left: 0%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">Presente</span>
+                        </div>
+                        <div class="leaders-milestone milestone-3y" style="left: 50%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">3 Anni</span>
+                        </div>
+                        <div class="leaders-milestone milestone-7y" style="left: 100%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">7 Anni</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Messaggi dinamici sovrapposti sotto la timeline -->
+                    <div class="leaders-timeline-messages-wrapper">
+                        <div class="leaders-timeline-message msg-3y">
+                            "Con una visione limitata a 3 anni, competi con la maggior parte delle aziende del mercato."
+                        </div>
+                        <div class="leaders-timeline-message msg-7y">
+                            "Con una visione a 7 anni, competi solo con una piccola frazione di esse."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Riferimenti ai Leader (Jeff Bezos & Mark Zuckerberg) -->
+                <div class="leaders-cards-container">
+                    <div class="leader-card glass-panel card-bezos">
+                        <div class="leader-avatar">
+                            <span class="leader-initial">JB</span>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Jeff Bezos</h4>
+                            <p class="leader-quote">"Pianificare con orizzonti a 7 anni consente di prendere decisioni più coraggiose, innovare con maggiore continuità e creare un vantaggio competitivo difficile da replicare."</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card glass-panel card-zuckerberg">
+                        <div class="leader-avatar">
+                            <span class="leader-initial">MZ</span>
+                        </div>
+                        <div class="leader-info">
+                            <h4 class="leader-name">Mark Zuckerberg</h4>
+                            <p class="leader-quote">"Gli investimenti su orizzonti a lungo termine definiscono il futuro. Concentrarsi sul vantaggio competitivo degli anni a venire riduce la pressione del presente."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Transizione (Transition Question) -->
+                <div class="leaders-transition-question">
+                    <h3 class="transition-text">"Ma come decidere quali attività meritano davvero il nostro tempo?"</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Capitolo 4 — Beyond the Eisenhower Matrix (Discovery) -->
+        <section id="eisenhower" class="section eisenhower-pinned-section">
+            <div class="eisenhower-viewport-container">
+                
+                <!-- Intro / Text Panel -->
+                <div class="eisenhower-text-step">
+                    <span class="section-tag">Capitolo 03</span>
+                    <h2 class="section-heading text-center">Oltre la Matrice di <span class="accent-text-blue">Eisenhower</span></h2>
+                    
+                    <div class="eisenhower-limitation-msg-wrapper">
+                        <p class="limitation-msg msg-intro active">La <span class="accent-text-blue">Matrice di Eisenhower</span> è un ottimo punto di partenza, ma <span class="accent-text-magenta">non è sufficiente</span> per prendere decisioni complesse.</p>
+                        <p class="limitation-msg msg-lim1"><span class="accent-text-blue">Limitazione 1:</span> Una struttura troppo semplice per rappresentare decisioni complesse.</p>
+                        <p class="limitation-msg msg-lim2"><span class="accent-text-blue">Limitazione 2:</span> Non considera il tempo necessario né le risorse richieste.</p>
+                        <p class="limitation-msg msg-lim3"><span class="accent-text-blue">Limitazione 3:</span> Importanza e urgenza sono spesso valutazioni soggettive.</p>
+                        <p class="limitation-msg msg-lim4"><span class="accent-text-blue">Limitazione 4:</span> Non tutte le attività importanti hanno lo stesso valore.</p>
+                    </div>
+                </div>
+
+                <!-- Central Pinned Matrix -->
+                <div class="eisenhower-matrix-container">
+                    <div class="matrix-grid-interactive" id="eisenhower-matrix">
+                        <div class="matrix-quadrant Q1" id="m-q1">
+                            <span class="q-badge">Q1</span>
+                            <h4 class="q-label">Urgente & Importante</h4>
+                            <p class="q-sublabel">Crisi e scadenze</p>
+                        </div>
+                        <div class="matrix-quadrant Q2" id="m-q2">
+                            <span class="q-badge">Q2</span>
+                            <h4 class="q-label">Importante & Non Urgente</h4>
+                            <p class="q-sublabel">Strategia e crescita</p>
+                        </div>
+                        <div class="matrix-quadrant Q3" id="m-q3">
+                            <span class="q-badge">Q3</span>
+                            <h4 class="q-label">Urgente & Non Importante</h4>
+                            <p class="q-sublabel">Interruzioni e mail</p>
+                        </div>
+                        <div class="matrix-quadrant Q4" id="m-q4">
+                            <span class="q-badge">Q4</span>
+                            <h4 class="q-label">Non Urgente & Non Importante</h4>
+                            <p class="q-sublabel">Distrazioni e routine</p>
+                        </div>
+                    </div>
+
+                    <!-- Overlay per Limitazione 2 (Indicatori di Tempo e Risorse) -->
+                    <div class="matrix-overflow-indicators">
+                        <div class="overflow-indicator time-axis"></div>
+                        <div class="overflow-indicator resource-axis"></div>
+                        <span class="overflow-label label-time">Tempo Richiesto</span>
+                        <span class="overflow-label label-resources">Risorse Necessarie</span>
+                    </div>
+
+                    <!-- Frammenti geometrici per la disintegrazione finale -->
+                    <div class="matrix-fragments-container" id="matrix-fragments">
+                        <!-- Generati dinamicamente via JS per un effetto casuale ed organico -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Capitolo 5 — The Priority Framework (Understanding) -->
+        <section id="framework" class="section framework-pinned-section">
+            <div class="framework-viewport-container">
+                
+                <div class="framework-header">
+                    <span class="section-tag">Capitolo 04</span>
+                    <h2 class="section-heading text-center">Il Nuovo <span class="accent-text-cyan">Framework</span></h2>
+                    <p class="framework-intro-text">La <span class="accent-text-cyan">scala di prioritizzazione</span> proposta è la seguente:</p>
+                </div>
+
+                <div class="framework-dual-layer-workspace">
+                    
+                    <!-- Layer 1 — Priority Scale (Vertical stack of 5 levels) -->
+                    <div class="framework-priority-scale" id="priority-scale-stack">
+                        <div class="priority-level" data-level="1">
+                            <span class="level-num">1</span>
+                            <div class="level-info">
+                                <h4 class="level-name">Show Stoppers</h4>
+                                <p class="level-desc">Attività critiche che bloccano l'intera operatività se non risolte immediatamente.</p>
+                            </div>
+                        </div>
+                        <div class="priority-level" data-level="2">
+                            <span class="level-num">2</span>
+                            <div class="level-info">
+                                <h4 class="level-name">Importanti e Urgenti</h4>
+                                <p class="level-desc">Scadenze reali ad alto valore strategico.</p>
+                            </div>
+                        </div>
+                        <div class="priority-level" data-level="3">
+                            <span class="level-num">3</span>
+                            <div class="level-info">
+                                <h4 class="level-name">Importanti ma Non Urgenti</h4>
+                                <p class="level-desc">Strategia di prodotto, crescita a lungo termine, prevenzione.</p>
+                            </div>
+                        </div>
+                        <div class="priority-level" data-level="4">
+                            <span class="level-num">4</span>
+                            <div class="level-info">
+                                <h4 class="level-name">Bassa Priorità</h4>
+                                <p class="level-desc">Compiti di routine che non creano vantaggio competitivo immediato.</p>
+                            </div>
+                        </div>
+                        <div class="priority-level" data-level="5">
+                            <span class="level-num">5</span>
+                            <div class="level-info">
+                                <h4 class="level-name">Rinviabili</h4>
+                                <p class="level-desc">Compiti operativi differibili senza impatto negativo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="framework-strategies-container" id="strategies-container-wrapper">
+                        <p class="strategies-intro-statement" id="strategy-intro-statement">Tra le <span class="accent-text-cyan">strategie di esecuzione</span> efficaci, è fondamentale considerare se...</p>
+                        <div class="framework-execution-strategies" id="execution-strategies-panel">
+                            
+                            <div class="strategy-card glass-panel" data-strategy="elimina">
+                                <div class="strategy-icon-box">
+                                    <div class="icon-anim icon-elimina">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                    </div>
+                                </div>
+                                <h4 class="strategy-name">Eliminare</h4>
+                                <p class="strategy-question">"L'attività è davvero necessaria?"</p>
+                                <p class="strategy-desc">Se un'attività non contribuisce in modo significativo ai tuoi obiettivi, eliminarla è la scelta migliore per recuperare tempo.</p>
+                            </div>
+
+                            <div class="strategy-card glass-panel" data-strategy="automatizza">
+                                <div class="strategy-icon-box">
+                                    <div class="icon-anim icon-automatizza">
+                                        <svg class="gear-rot" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                    </div>
+                                </div>
+                                <h4 class="strategy-name">Automatizzare</h4>
+                                <p class="strategy-question">"Può essere svolta automaticamente?"</p>
+                                <p class="strategy-desc">Le attività ripetitive possono essere affidate a strumenti software, riducendo errori e liberando tempo prezioso.</p>
+                            </div>
+
+                            <div class="strategy-card glass-panel" data-strategy="ottimizza">
+                                <div class="strategy-icon-box">
+                                    <div class="icon-anim icon-ottimizza">
+                                        <svg class="optimize-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                    </div>
+                                </div>
+                                <h4 class="strategy-name">Ottimizzare</h4>
+                                <p class="strategy-question">"Esiste un modo migliore?"</p>
+                                <p class="strategy-desc">Semplificare il processo, tagliare i passaggi superflui o migliorare il metodo di lavoro permette di ottenere di più con meno sforzo.</p>
+                            </div>
+
+                            <div class="strategy-card glass-panel" data-strategy="delega">
+                                <div class="strategy-icon-box">
+                                    <div class="icon-anim icon-delega">
+                                        <svg class="delegate-flow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    </div>
+                                </div>
+                                <h4 class="strategy-name">Delegare</h4>
+                                <p class="strategy-question">"Può essere svolta da altri?"</p>
+                                <p class="strategy-desc">Affidare compiti strutturati ad altri membri del team permette di farli crescere e liberare il tuo tempo strategico.</p>
+                            </div>
+
+                            <div class="strategy-card glass-panel" data-strategy="eleva">
+                                <div class="strategy-icon-box">
+                                    <div class="icon-anim icon-eleva">
+                                        <svg class="elevate-sparkle" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    </div>
+                                </div>
+                                <h4 class="strategy-name">Elevare la qualità</h4>
+                                <p class="strategy-question">"Vale la pena eseguirla meglio?"</p>
+                                <p class="strategy-desc">Per alcune attività, un'esecuzione di qualità superiore può generare un valore e un impatto esponenzialmente maggiori.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Message Overlay -->
+                <div class="framework-key-message" id="fw-key-message">
+                    <p class="fw-msg-part fw-msg-short">La vera prioritizzazione non consiste solo nel decidere cosa fare.</p>
+                    <p class="fw-msg-part fw-msg-long">Consiste nel decidere quanto è importante e come deve essere eseguito.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capitolo 5 — Priorities Are Emotional (Surprise / Reflection) -->
+        <section id="emotional" class="section emotional-pinned-section">
+            <div class="emotional-viewport-container">
+                
+                <!-- Parallax Background Glows -->
+                <div class="emotional-bg-glows">
+                    <div class="emo-glow glow-blue"></div>
+                    <div class="emo-glow glow-purple"></div>
+                </div>
+
+                <div class="framework-header">
+                    <span class="section-tag">Capitolo 05</span>
+                    <h2 class="section-heading text-center">La prioritizzazione è <span class="accent-text-purple">emotiva</span></h2>
+                </div>
+
+                <!-- Narrative Messages Panel -->
+                <div class="emotional-narrative-panel">
+                    <div class="narrative-step" id="emo-step-1">
+                        <h3 class="narrative-text question-text">Come scegli cosa merita davvero il tuo tempo?</h3>
+                    </div>
+                    <div class="narrative-step" id="emo-step-2">
+                        <h3 class="narrative-text">Potresti pensare che sia una decisione puramente <span class="accent-text-blue">razionale</span>.</h3>
+                    </div>
+                    <div class="narrative-step" id="emo-step-3">
+                        <h3 class="narrative-text">In realtà, ciò che consideriamo importante nasce prima di tutto da ciò che <span class="accent-text-purple">sentiamo importante</span>.</h3>
+                    </div>
+                    <div class="narrative-step" id="emo-step-4">
+                        <h3 class="narrative-text highlight-statement">La logica organizza le decisioni.<br><span class="accent-text-purple">Le emozioni attribuiscono loro valore.</span></h3>
+                    </div>
+                    <div class="narrative-step" id="emo-step-final">
+                        <div class="key-message-block">
+                            <div class="key-message-intro" id="emo-step-intro">
+                                <h2 class="key-message-title">Non scegliamo le priorità solo con la ragione.</h2>
+                                <p class="key-message-subtitle">Le scegliamo in base al valore che attribuiamo emotivamente alle diverse possibilità.</p>
+                            </div>
+                            <div class="content-summary-box" id="emo-step-summary">
+                                Le neuroscienze dimostrano che la nostra capacità di valutare le alternative e attribuire loro importanza dipende direttamente dalla <span class="accent-text-purple">risposta emotiva</span>. La prioritizzazione efficace nasce sempre dall'integrazione sinergica tra <span class="accent-text-blue">logica</span> e <span class="accent-text-purple">sentimento</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transition step positioned absolutely at the center of the screen -->
+                <div class="narrative-step" id="emo-step-transition">
+                    <h3 class="narrative-text transition-question">Ma cosa succede quando le <span class="accent-text-purple">emozioni</span> vengono meno?</h3>
+                </div>
+
+                <!-- Central Glass Spheres Container -->
+                <div class="spheres-canvas-container">
+                    <!-- Logic Sphere (Blue) -->
+                    <div class="glass-sphere sphere-logic" id="sphere-logic">
+                        <div class="sphere-inner-glow bg-blue-glow"></div>
+                        <div class="sphere-label">LOGICA</div>
+                    </div>
+                    
+                    <!-- Synapse Connection SVG Overlay -->
+                    <svg class="spheres-connections-svg" id="spheres-connections-svg" viewBox="0 0 800 270">
+                        <defs>
+                            <linearGradient id="synapse-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.8" />
+                                <stop offset="100%" stop-color="#A855F7" stop-opacity="0.8" />
+                            </linearGradient>
+                            <filter id="svg-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="8" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Glowing linear bridge of light (centers at x1=250 and x2=550) -->
+                        <line x1="250" y1="135" x2="550" y2="135" id="connection-beam" stroke="url(#synapse-gradient)" stroke-width="8" stroke-linecap="round" opacity="0" filter="url(#svg-glow)" />
+                        <line x1="250" y1="135" x2="550" y2="135" id="connection-core" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0" />
+                    </svg>
+
+                    <!-- Emotion Sphere (Purple) -->
+                    <div class="glass-sphere sphere-emotion" id="sphere-emotion">
+                        <div class="sphere-inner-glow bg-purple-glow"></div>
+                        <div class="sphere-label">EMOZIONE</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Capitolo 6 — The Elliot Story (Empathy / Understanding) -->
+        <section id="elliot" class="section elliot-pinned-section">
+            <div class="elliot-viewport-container">
+                
+                <div class="framework-header">
+                    <span class="section-tag">Capitolo 06</span>
+                    <h2 class="section-heading text-center">La Storia di <span class="accent-text-blue">Elliot</span></h2>
+                </div>
+
+                <!-- Narrative Messages Panel -->
+                <div class="elliot-narrative-panel">
+                    <div class="narrative-step" id="elliot-step-1">
+                        <h3 class="narrative-text">Elliot era una persona di successo, con un elevato quoziente intellettivo.</h3>
+                    </div>
+                    <div class="narrative-step" id="elliot-step-2">
+                        <h3 class="narrative-text">Gli venne diagnosticato un tumore. L'operazione rimosse con successo la massa dalla corteccia frontale.</h3>
+                    </div>
+                    <div class="narrative-step" id="elliot-step-3">
+                        <h3 class="narrative-text">Nonostante la sua intelligenza fosse rimasta intatta, Elliot non riusciva più a prendere decisioni significative.</h3>
+                    </div>
+                    <div class="narrative-step" id="elliot-step-4">
+                        <h3 class="narrative-text highlight-statement">Il neuroscienziato <span class="accent-text-blue">Anthony Damasio</span> svelò il mistero.</h3>
+                    </div>
+                    <div class="narrative-step" id="elliot-step-5">
+                        <h3 class="narrative-text">Sebbene la sua intelligenza fosse preservata, le sue risposte emotive erano neutralizzate. Questo lo ha portato a non essere in grado di discernere tra buono e cattivo o di fare scelte significative.</h3>
+                    </div>
+                </div>
+
+                <!-- Final step positioned absolutely lower down on the screen -->
+                <div class="narrative-step" id="elliot-step-final">
+                    <div class="key-message-block">
+                        <h2 class="key-message-title">Le emozioni non sono un elemento accessorio delle decisioni.</h2>
+                        <p class="key-message-subtitle">Sono ciò che ci permette di attribuire valore alle alternative e scegliere ciò che conta davvero.</p>
+                        <div class="content-summary-box">
+                            Il caso di Elliot dimostra che la pura logica, senza emozioni, rende impossibile la scelta: mancando un filtro emotivo, ogni opzione appare equivalente e insignificante. Le emozioni sono il motore essenziale che dà un valore reale alle nostre decisioni.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transition step positioned absolutely at the center of the screen -->
+                <div class="narrative-step" id="elliot-step-transition">
+                    <h3 class="narrative-text transition-question text-center">Le priorità che scegli ogni giorno riflettono ciò che per te ha davvero valore.</h3>
+                </div>
+
+                <!-- Central Silhouette Visualization Area -->
+                <div class="elliot-visualization-area">
+                    <div class="elliot-silhouette-wrapper" id="elliot-silhouette">
+                        <svg class="elliot-silhouette-svg" viewBox="0 0 200 300">
+                            <!-- Elegant outline of a human head, neck and shoulders -->
+                            <path class="silhouette-path" id="elliot-outline" d="M100,30 C118,30 130,44 130,68 C130,86 118,98 100,98 C82,98 70,86 70,68 C70,44 82,30 100,30 Z M86,96 C86,112 80,122 76,128 C55,136 40,155 40,185 L40,250 L160,250 L160,185 C160,155 145,136 124,128 C120,122 114,112 114,96" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" />
+                            <!-- Brain glow representing prefrontal cortex emotional response -->
+                            <circle class="brain-glow" id="elliot-brain-glow" cx="100" cy="54" r="11" fill="#3B82F6" opacity="0.6" filter="blur(3px)" />
+                        </svg>
+                    </div>
+
+                    <!-- Symmetrical Floating Success Tags (Prima phase) -->
+                    <div class="floating-element success-tag pos-left-top" id="tag-successo">Successo</div>
+                    <div class="floating-element success-tag pos-right-top" id="tag-carriera">Carriera</div>
+                    <div class="floating-element success-tag pos-left-mid" id="tag-famiglia">Famiglia</div>
+                    <div class="floating-element success-tag pos-right-mid" id="tag-finanze">Finanze</div>
+
+                    <!-- Symmetrical Floating Sterile Choice Bubbles (Dopo phase) -->
+                    <div class="floating-element choice-bubble pos-left-top" id="bubble-penna">Penne blu o nere?</div>
+                    <div class="floating-element choice-bubble pos-right-top" id="bubble-pranzo">Dove pranzare?</div>
+                    <div class="floating-element choice-bubble pos-left-mid" id="bubble-appuntamento">Quale appuntamento?</div>
+                    <div class="floating-element choice-bubble pos-right-mid" id="bubble-archivio">Come catalogare?</div>
+                </div>
+
+                <!-- Minimalist Timeline Node Navigation -->
+                <div class="elliot-timeline-nav">
+                    <div class="timeline-line-progress" id="elliot-timeline-progress"></div>
+                    <div class="timeline-step-node active" id="node-prima">
+                        <span class="node-dot"></span>
+                        <span class="node-label">Prima</span>
+                    </div>
+                    <div class="timeline-step-node" id="node-intervento">
+                        <span class="node-dot"></span>
+                        <span class="node-label">Intervento</span>
+                    </div>
+                    <div class="timeline-step-node" id="node-dopo">
+                        <span class="node-dot"></span>
+                        <span class="node-label">Dopo</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Final Chapter — The Message (Inspiration) -->
+        <section id="final-message" class="section final-section">
+            <div class="hero-bg-gradients">
+                <div class="hero-glow glow-1"></div>
+            </div>
+            <div class="container final-container">
+                <div class="final-content text-center">
+                    <span class="final-tag">Epilogo</span>
+                    <h2 class="final-quote" id="final-statement">Dare priorità significa scegliere ciò che conta,<br><span class="accent-gradient">ascoltando ciò che sentiamo importante.</span></h2>
+                    
+                    <div class="final-contemplation-area">
+                        <button class="btn-action-primary glow-button" id="btn-restart-documentary">Ricomincia il Viaggio</button>
+                        <button class="btn-action-secondary" id="btn-print-cheatsheet">Scarica il Framework (PDF)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Librerie GSAP, ScrollTrigger e Lenis per animazioni professionali -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
