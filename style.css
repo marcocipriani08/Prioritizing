@@ -630,6 +630,9 @@ h1, h2, h3, h4 {
 /* --------------------------------------------------
    4. CHAPTER 1 - PRIORITIZATION IN TIME MANAGEMENT
 -------------------------------------------------- */
+#illusion .section-subdesc {
+    color: var(--text-primary); /* Colore bianco per il testo del paragrafo per massima visibilità */
+}
 .calendar-panel {
     width: 100%;
     max-width: 500px;
@@ -841,9 +844,11 @@ h1, h2, h3, h4 {
 }
 
 .leaders-intro-step .section-subdesc {
-    font-size: 14px;
-    color: var(--text-secondary);
-    max-width: 600px;
+    font-size: 17px; /* Aumentato da 14px a 17px per massima leggibilità */
+    color: var(--text-primary); /* Cambiato da grigio a bianco brillante per contrasto elevato */
+    max-width: 680px; /* Aumentato per abbinarsi all'aumento di dimensione */
+    line-height: 1.55;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .leaders-timeline-container {
@@ -983,16 +988,17 @@ h1, h2, h3, h4 {
 
 .leader-name {
     font-family: var(--font-titles);
-    font-size: 15px;
+    font-size: 18px; /* Aumentato da 15px a 18px */
     font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 4px;
+    color: var(--color-indigo); /* Cambiato a indigo per abbinarlo alla palette del capitolo */
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.25);
 }
 
 .leader-quote {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.5;
+    font-size: 14.5px; /* Aumentato da 12px a 14.5px per maggiore leggibilità */
+    color: var(--text-primary); /* Cambiato da grigio a bianco brillante per contrasto elevato */
+    line-height: 1.55;
     font-style: italic;
 }
 
@@ -1106,7 +1112,7 @@ h1, h2, h3, h4 {
     font-family: var(--font-titles);
     font-size: 16px;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--text-primary); /* Cambiato da var(--text-secondary) a var(--text-primary) per rendere il testo bianco */
     max-width: 650px;
     line-height: 1.5;
     text-align: center;
@@ -1244,7 +1250,7 @@ h1, h2, h3, h4 {
 
 .q-sublabel {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text-primary); /* Cambiato da grigio semitrasparente a bianco brillante per contrasto massimo */
     margin-top: 4px;
 }
 
@@ -1703,7 +1709,7 @@ h1, h2, h3, h4 {
 .fw-msg-short {
     font-size: 20px;
     font-weight: 300;
-    color: var(--text-secondary);
+    color: var(--text-primary); /* Cambiato da var(--text-secondary) a var(--text-primary) per rendere la scritta bianca */
     margin-bottom: 6px;
 }
 

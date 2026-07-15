@@ -1041,7 +1041,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const finalStatement = document.getElementById("final-statement");
     const finalActions = document.querySelector(".final-contemplation-area");
     const btnRestart = document.getElementById("btn-restart-documentary");
-    const btnPrint = document.getElementById("btn-print-cheatsheet");
 
     // Rivelazione del messaggio finale allo scroll
     gsap.timeline({
@@ -1073,10 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Stampa del cheatsheet del framework delle priorità
-    btnPrint.addEventListener("click", () => {
-        window.print();
-    });
+
 
     // Configurazione specifica di inizio e fine per ciascuna sezione per garantire un tracciamento millimetrico
     const triggerConfigs = {
